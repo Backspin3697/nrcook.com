@@ -5,9 +5,9 @@ disableHugoGeneratorInject = true
 disableKinds = ["taxonomy", "term", "rss"]
 
 [params]
-  description = "TODO: one-line description of Nathan Cook for search results and link previews."
+  description = "I'm Nathan Cook, a Technical Account Manager at a managed IT provider on Colorado's Front Range. Here's my work, my homelab, and what drives me."
   # Shown as a mailto: link on the home page when set.
-  email = ""
+  email = "hello@nrcook.com"
 
 [markup.goldmark.renderer]
   unsafe = false
