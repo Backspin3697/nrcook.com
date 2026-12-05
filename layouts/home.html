@@ -1,9 +1,55 @@
 {{ define "main" }}
-<article class="content">
-  <h1>{{ .Title }}</h1>
-  {{ .Content }}
+{{- /* Split the Markdown output at each h2 so every section gets its own
+     <section> with a class named after its heading id (for example
+     section--the-homelab). Everything before the first h2 is the intro. */}}
+{{- $parts := split .Content "<h2" }}
+<article class="home">
+  <header class="hero">
+    <div class="hero-id">
+      {{- with resources.GetMatch "images/headshot.*" }}
+      {{- $sm := .Fill "128x128 Center webp q82" }}
+      {{- $lg := .Fill "256x256 Center webp q82" }}
+      <img class="headshot" src="{{ $sm.RelPermalink }}" srcset="{{ $sm.RelPermalink }} 1x, {{ $lg.RelPermalink }} 2x" width="{{ $sm.Width }}" height="{{ $sm.Height }}" alt="Nathan Cook">
+      {{- else }}
+      <span class="monogram" aria-hidden="true">NC</span>
+      {{- end }}
+      <div>
+        {{- with .Params.eyebrow }}
+        <p class="eyebrow">{{ . }}</p>
+        {{- end }}
+        <h1>{{ .Title }}</h1>
+      </div>
+    </div>
+    <div class="lede">
+      {{ index $parts 0 | safeHTML }}
+    </div>
+    {{- with .Params.loop }}
+    <ol class="loop" aria-label="{{ delimit . ", " }}">
+      {{- range . }}
+      <li>{{ . }}</li>
+      {{- end }}
+    </ol>
+    {{- end }}
+    {{- with .Params.glance }}
+    <ul class="glance">
+      {{- range . }}
+      <li>{{ . }}</li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </header>
+  {{- range after 1 $parts }}
+  {{- $id := "" }}
+  {{- with findRESubmatch `^\s*id="([^"]+)"` . 1 }}{{ $id = index . 0 1 }}{{ end }}
+  <section class="section{{ with $id }} section--{{ . }}{{ end }}"{{ with $id }} aria-labelledby="{{ . }}"{{ end }}>
+    {{ printf "<h2%s" . | safeHTML }}
+  </section>
+  {{- end }}
   {{- with site.Params.email }}
-  <p class="contact"><a href="mailto:{{ . }}">{{ . }}</a></p>
+  <section class="section section--contact" id="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Say hello</h2>
+    <p class="contact"><a href="mailto:{{ . }}">{{ . }}</a></p>
+  </section>
   {{- end }}
 </article>
 {{ end }}

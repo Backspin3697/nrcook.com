@@ -1,5 +1,13 @@
 ---
 title: "Nathan Cook"
+# Hero extras, rendered by layouts/home.html. Plain text only.
+eyebrow: "IT on Colorado's Front Range"
+loop: ["learn", "break", "fix", "repeat"]
+glance:
+  - "IT and business development"
+  - "CompTIA A+, Network+, Security+"
+  - "Homelab tinkerer"
+  - "Fly fisher"
 ---
 
 I'm Nathan Cook. I work in IT on Colorado's Front Range, where I help the people who run small and mid-sized businesses find the right fix for the problem in front of them, and a plan that keeps it fixed.
@@ -14,15 +22,27 @@ If your business could use a partner like that, [Solve4 is a good place to start
 
 ## How I got here
 
+### Silicon Valley, around 1995
+
 I like to say that growing up in Silicon Valley during the dot-com era made tech inevitable for me. That's about half true. My first computer was an Acer Acros 486, around 1995, and I spent hours futzing with it, which usually meant breaking it and then figuring out how to fix it. Then I built desktops, and the cycle stayed the same: learn, break, fix, repeat.
+
+### Biology and fly fishing
 
 I didn't go straight into tech, though. I studied biology at San Jose State, with most of my coursework in molecular biology and chemistry, both organic and inorganic. At the same time I was working at the Orvis store in San Jose, which sells everything from clothing to dog gear and hunting supplies but is best known for fly fishing. So fly fishing and organic chemistry ran side by side. I ended up running the store's fishing department, which was unmanaged and struggling and made up about a third of its sales. I wasn't a fly fisher when I started. I learned the sport, worked with the store manager to turn the department around, and guided on the side for years. That's where I learned business development: how to earn trust in a field that's new to you, and how to give people a reason to come back.
 
+### Life science sales
+
 Molecular Devices got me out of retail, thank goodness. Between inside sales there and technical sales at Phenova in Golden, I got to put my coursework to work on the commercial side of life science companies, and I loved that part. But I'd stayed in sales mostly because it was the convenient path out of college, and I was burning out on it.
+
+### A Wi-Fi problem
 
 Tech came back through a Wi-Fi problem. The consumer router that was fine in an apartment couldn't cover my first house, so I bought a simple UniFi setup, and the old interest came right back. I soon swapped the UniFi gateway for a Netgate pfSense box, specifically so I'd have to learn networking properly. That sent me deep into YouTube, mostly Lawrence Systems and Crosstalk Solutions, and showed me how much had changed while I was away.
 
+### Back to school for IT
+
 During COVID I stepped back and reassessed, and went back to school at Front Range Community College to try IT as a career. I earned CompTIA A+ and Network+ in 2021, an A.A.S. in Computer Information Systems in 2023, and Security+ in 2025. I started on the support desk at Unbridled Solutions in 2023.
+
+### Back to sales, by choice
 
 Working as a tech, and helping build a go-to-market plan from scratch, changed how I saw sales. I'm more entrepreneurial than I thought, and I enjoy business development more than I ever expected to. My manager and I spent about a year working out which way I wanted to grow, more technical or more commercial. I landed on commercial, as long as part of the job stayed technical, because I enjoy the technical side of what I sell. So in 2026 I moved back into sales, by choice this time.
 
@@ -38,7 +58,7 @@ It runs:
 - **Game servers for friends and family:** Minecraft (one server for the kids, one for the adults), Valheim, and a TeamSpeak voice server
 - **Utilities:** network-wide ad blocking, an RSS reader, note and file sync, and a self-hosted AI chat interface
 - **Monitoring and docs:** uptime checks, alerts to my phone, and a wiki where every service, change and incident gets written up
-- **This website,** built automatically from a GitHub repo and served from the lab
+- **This website:** built automatically from a GitHub repo and served from the lab
 
 The network is split into zones, so anything the internet can reach is kept apart from everything else. Honestly, the documentation is half the hobby.
 
