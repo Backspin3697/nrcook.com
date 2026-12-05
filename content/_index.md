@@ -2,7 +2,7 @@
 title: "Nathan Cook"
 # Hero extras, rendered by layouts/home.html. Plain text only.
 eyebrow: "IT on Colorado's Front Range"
-loop: ["learn", "break", "fix", "repeat"]
+loop: ["do it right", "do it well", "do it again"]
 glance:
   - "IT and business development"
   - "CompTIA A+, Network+, Security+"

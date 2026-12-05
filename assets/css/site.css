@@ -174,7 +174,7 @@ p, ul, ol { margin: 0 0 1.1rem; }
 }
 .lede p { color: var(--muted); }
 
-/* learn → break → fix → repeat */
+/* do it right → do it well → do it again (front matter "loop") */
 .loop {
   display: flex;
   flex-wrap: wrap;
