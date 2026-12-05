@@ -1,49 +1,309 @@
+/* nrcook.com
+   Palette: "Blue hour" — navy siding, warm limestone, cedar and window-glow
+   amber. Blue carries links; the warm tone carries labels, rules and the
+   topo lines. Every color on the site comes from these custom properties.
+   All text pairs meet WCAG AA in both modes (checked 2026-12-05). */
+
 :root {
-  --fg: #1d1f21;
-  --muted: #5c6166;
-  --bg: #ffffff;
-  --accent: #1f5fa8;
-  --rule: #e3e5e8;
-  --measure: 42rem;
+  --bg: #f7f3ec;      /* limestone */
+  --panel: #eee5d6;   /* sand */
+  --fg: #18212e;      /* navy ink */
+  --muted: #545b68;
+  --accent: #24518f;  /* blue: links, focus */
+  --warm: #8f4e1a;    /* cedar: labels, rules, dots */
+  --rule: #e0d6c6;
+  --topo-opacity: 0.11;
+
+  --measure: 44rem;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --fg: #e6e6e6;
-    --muted: #a0a4a8;
-    --bg: #121416;
-    --accent: #7fb0ea;
-    --rule: #2a2e33;
+    --bg: #111924;    /* navy at dusk */
+    --panel: #1a2433;
+    --fg: #eee7dc;    /* warm cream */
+    --muted: #aab1bd;
+    --accent: #8db4ec;
+    --warm: #eaa95e;  /* window glow */
+    --rule: #263244;
+    --topo-opacity: 0.13;
   }
 }
 
+/* Base */
+
 *, *::before, *::after { box-sizing: border-box; }
 
-html { font-size: 112.5%; }
+/* overflow-x: the hero's topo lines bleed past the column */
+html { font-size: 112.5%; overflow-x: hidden; }
 
 body {
   margin: 0;
   color: var(--fg);
   background: var(--bg);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  line-height: 1.6;
+  font-family: var(--sans);
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
 }
+
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--fg);
+  color: var(--bg);
+  z-index: 10;
+}
+.skip-link:focus { top: 1rem; }
+
+/* Layout */
 
 .site-header, main, .site-footer {
   max-width: var(--measure);
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
-.site-header { padding-top: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
-.site-name { color: var(--fg); font-weight: 600; text-decoration: none; }
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 1.5rem;
+  padding-bottom: 1rem;
+  font-size: 0.9rem;
+}
+.site-name { color: var(--fg); font-weight: 700; text-decoration: none; letter-spacing: 0.01em; }
+.site-nav { color: var(--muted); }
 
-main { padding-top: 2rem; padding-bottom: 3rem; }
+main { padding-bottom: 3rem; }
 
-h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 1rem; }
-h2 { font-size: 1.25rem; margin: 2.5rem 0 0.75rem; }
+.site-footer {
+  padding-top: 1.25rem;
+  padding-bottom: 2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--rule);
+}
 
-a { color: var(--accent); }
-a:hover { text-decoration-thickness: 2px; }
+/* Type */
 
-.site-footer { padding-bottom: 2rem; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--rule); }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.015em; }
+h1 {
+  font-size: clamp(2.4rem, 8vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+h2 { font-size: 1.6rem; margin: 0 0 1rem; }
+h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
+p, ul, ol { margin: 0 0 1.1rem; }
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--warm);
+}
+
+/* Hero */
+
+.hero {
+  position: relative;
+  padding: 3rem 0 2.5rem;
+  margin-bottom: 1rem;
+  isolation: isolate;
+}
+
+/* Topographic lines: one self-hosted SVG used as a mask, tinted with the
+   accent so it follows light/dark mode. Purely decorative. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background-color: var(--warm);
+  opacity: var(--topo-opacity);
+  -webkit-mask: url("/images/topo.svg") center / cover no-repeat;
+  mask: url("/images/topo.svg") center / cover no-repeat;
+  pointer-events: none;
+}
+
+.hero-id {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.headshot, .monogram {
+  flex: none;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--warm);
+}
+.headshot { object-fit: cover; background: var(--panel); }
+.monogram {
+  display: grid;
+  place-items: center;
+  background: var(--panel);
+  color: var(--warm);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: -0.04em;
+}
+
+.lede p:first-child {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--fg);
+}
+.lede p { color: var(--muted); }
+
+/* do it right → do it well → do it again (front matter "loop") */
+.loop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0;
+  list-style: none;
+  padding: 0.7rem 1rem;
+  margin: 1.75rem 0 1.25rem;
+  width: fit-content;
+  max-width: 100%;
+  background: var(--panel);
+  border-left: 3px solid var(--warm);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+.loop li::after { content: "→"; color: var(--muted); padding: 0 0.45rem; }
+.loop li:last-child::after { content: "↺"; padding-right: 0; }
+
+.glance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.glance li {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  background: var(--bg);
+}
+
+/* Sections, numbered with a counter so the Markdown stays plain */
+
+.home { counter-reset: section; }
+
+.section {
+  padding-top: 2.5rem;
+  margin-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.section > h2::before {
+  counter-increment: section;
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--warm);
+}
+
+/* Currently: a panel, since it holds the one call to action */
+.section--currently {
+  border-top: 0;
+  padding: 1.5rem 1.1rem 0.4rem;
+  background: var(--panel);
+  border-left: 3px solid var(--warm);
+}
+
+/* How I got here: a timeline built from the h3s */
+.section--how-i-got-here > :not(h2) {
+  position: relative;
+  margin: 0;
+  padding: 0 0 1.1rem 1.75rem;
+  border-left: 2px solid var(--rule);
+}
+.section--how-i-got-here > h3 { padding-top: 0.5rem; padding-bottom: 0.35rem; }
+.section--how-i-got-here > h3::before {
+  content: "";
+  position: absolute;
+  left: -0.45rem;
+  top: 0.72rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--warm);
+}
+.section--how-i-got-here > :last-child { border-left-color: transparent; }
+
+/* The homelab: the service list as a spec sheet */
+.section--the-homelab ul {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.section--the-homelab li {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.95rem;
+}
+.section--the-homelab li strong {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--warm);
+}
+
+.contact { font-size: 1.25rem; font-weight: 600; }
+
+@media (min-width: 40rem) {
+  .headshot, .monogram { width: 7rem; height: 7rem; }
+  .hero { padding-top: 4rem; }
+  .loop { font-size: 0.95rem; }
+  .loop li::after { padding: 0 0.6rem; }
+  .section--currently { padding: 1.75rem 1.5rem 0.6rem; }
+  .section--the-homelab li {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 1rem;
+  }
+  .section--the-homelab li strong { padding-top: 0.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
