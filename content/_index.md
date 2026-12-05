@@ -10,7 +10,7 @@ glance:
   - "Fly fisher"
 ---
 
-I'm Nathan Cook. I work in IT on Colorado's Front Range, where I help the people who run small and mid-sized businesses find the right fix for the problem in front of them, and a plan that keeps it fixed.
+Hi, I'm Nathan. I work in IT on Colorado's Front Range, where I help the people who run small and mid-sized businesses find the right fix for the problem in front of them, and a plan that keeps it fixed.
 
 My early career was in retail, sales and customer service: about 15 years of it. Then came B2B sales, which I'm still doing, seven years and counting. Along the way I studied biology, ran the fishing department of an outdoor retailer, guided anglers, and left sales to go back to school for IT. A few years later I went back to sales, on purpose this time. It's a weird path, and I don't regret any of it. Each stop taught me something I still use.
 
