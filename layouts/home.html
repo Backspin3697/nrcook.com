@@ -46,9 +46,16 @@
   </section>
   {{- end }}
   {{- with site.Params.email }}
+  {{- /* Write the address and its mailto: as numeric HTML entities so that
+       naive scrapers grepping the raw HTML for user@host miss it. Browsers
+       and screen readers decode it normally. No JavaScript involved. */}}
+  {{- $addr := "" }}
+  {{- range split . "" }}{{ $addr = printf "%s&#x%x;" $addr . }}{{ end }}
+  {{- $href := "" }}
+  {{- range split (printf "mailto:%s" .) "" }}{{ $href = printf "%s&#x%x;" $href . }}{{ end }}
   <section class="section section--contact" id="contact" aria-labelledby="contact-heading">
     <h2 id="contact-heading">Say hello</h2>
-    <p class="contact"><a href="mailto:{{ . }}">{{ . }}</a></p>
+    <p class="contact">{{ printf "<a href=\"%s\">%s</a>" $href $addr | safeHTML }}</p>
   </section>
   {{- end }}
 </article>
