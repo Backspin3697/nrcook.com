@@ -1,16 +1,18 @@
 /* nrcook.com
-   Palette: "Front Range" — warm paper and slate, one river-teal accent.
-   To change the look, edit the custom properties below; every color on the
-   site comes from them. All text pairs meet WCAG AA (checked 2026-12-05). */
+   Palette: "Blue hour" — navy siding, warm limestone, cedar and window-glow
+   amber. Blue carries links; the warm tone carries labels, rules and the
+   topo lines. Every color on the site comes from these custom properties.
+   All text pairs meet WCAG AA in both modes (checked 2026-12-05). */
 
 :root {
-  --bg: #faf8f4;
-  --panel: #f1ede5;
-  --fg: #1b1e21;
-  --muted: #575d63;
-  --accent: #0e6a64;
-  --rule: #e2ddd3;
-  --topo-opacity: 0.09;
+  --bg: #f7f3ec;      /* limestone */
+  --panel: #eee5d6;   /* sand */
+  --fg: #18212e;      /* navy ink */
+  --muted: #545b68;
+  --accent: #24518f;  /* blue: links, focus */
+  --warm: #8f4e1a;    /* cedar: labels, rules, dots */
+  --rule: #e0d6c6;
+  --topo-opacity: 0.11;
 
   --measure: 44rem;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -19,13 +21,14 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #101417;
-    --panel: #182025;
-    --fg: #e8e6e1;
-    --muted: #a2a9ae;
-    --accent: #5ec4b8;
-    --rule: #263037;
-    --topo-opacity: 0.12;
+    --bg: #111924;    /* navy at dusk */
+    --panel: #1a2433;
+    --fg: #eee7dc;    /* warm cream */
+    --muted: #aab1bd;
+    --accent: #8db4ec;
+    --warm: #eaa95e;  /* window glow */
+    --rule: #263244;
+    --topo-opacity: 0.13;
   }
 }
 
@@ -114,7 +117,7 @@ p, ul, ol { margin: 0 0 1.1rem; }
   font-size: 0.78rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--warm);
 }
 
 /* Hero */
@@ -133,7 +136,7 @@ p, ul, ol { margin: 0 0 1.1rem; }
   position: absolute;
   inset: 0 calc(50% - 50vw);
   z-index: -1;
-  background-color: var(--accent);
+  background-color: var(--warm);
   opacity: var(--topo-opacity);
   -webkit-mask: url("/images/topo.svg") center / cover no-repeat;
   mask: url("/images/topo.svg") center / cover no-repeat;
@@ -153,14 +156,14 @@ p, ul, ol { margin: 0 0 1.1rem; }
   height: 5.5rem;
   border-radius: 50%;
   border: 3px solid var(--bg);
-  box-shadow: 0 0 0 2px var(--accent);
+  box-shadow: 0 0 0 2px var(--warm);
 }
 .headshot { object-fit: cover; background: var(--panel); }
 .monogram {
   display: grid;
   place-items: center;
   background: var(--panel);
-  color: var(--accent);
+  color: var(--warm);
   font-family: var(--mono);
   font-weight: 700;
   font-size: 1.6rem;
@@ -185,7 +188,7 @@ p, ul, ol { margin: 0 0 1.1rem; }
   width: fit-content;
   max-width: 100%;
   background: var(--panel);
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--warm);
   font-family: var(--mono);
   font-size: 0.85rem;
 }
@@ -228,7 +231,7 @@ p, ul, ol { margin: 0 0 1.1rem; }
   font-size: 0.78rem;
   font-weight: 400;
   letter-spacing: 0.08em;
-  color: var(--accent);
+  color: var(--warm);
 }
 
 /* Currently: a panel, since it holds the one call to action */
@@ -236,7 +239,7 @@ p, ul, ol { margin: 0 0 1.1rem; }
   border-top: 0;
   padding: 1.5rem 1.1rem 0.4rem;
   background: var(--panel);
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--warm);
 }
 
 /* How I got here: a timeline built from the h3s */
@@ -256,7 +259,7 @@ p, ul, ol { margin: 0 0 1.1rem; }
   height: 0.8rem;
   border-radius: 50%;
   background: var(--bg);
-  border: 2px solid var(--accent);
+  border: 2px solid var(--warm);
 }
 .section--how-i-got-here > :last-child { border-left-color: transparent; }
 
@@ -278,7 +281,7 @@ p, ul, ol { margin: 0 0 1.1rem; }
   font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--warm);
 }
 
 .contact { font-size: 1.25rem; font-weight: 600; }
