@@ -54,13 +54,15 @@ At its center are two 2013 "trash can" Mac Pros running XCP-ng, an open-source h
 
 It runs:
 
-- **Media:** Plex and the usual library tools, Immich for family photos, and Audiobookshelf
+- **Media:** Plex and the usual library tools, and Immich for family photos
 - **Game servers for friends and family:** Minecraft (one server for the kids, one for the adults), Valheim, and a TeamSpeak voice server
 - **Utilities:** network-wide ad blocking, an RSS reader, note and file sync, and a self-hosted AI chat interface
 - **Monitoring and docs:** uptime checks, alerts to my phone, and a wiki where every service, change and incident gets written up
 - **This website:** built automatically from a GitHub repo and served from the lab
 
 The network is split into zones, so anything the internet can reach is kept apart from everything else. Honestly, the documentation is half the hobby.
+
+A lot of it runs on open-source software. I love Linux, especially Debian and the distros built on it, and I love open-source projects that are well designed and well maintained, the kind with good docs and maintainers who clearly care. The lab is also where I practice what I preach on privacy. I'm a big advocate for data privacy and sovereignty: you should get to decide where your data lives and who can see it, and running my own services is how I do that at home.
 
 My favorite lesson came from breaking it. I set up two DNS servers for redundancy and removed the public fallback, because two felt like plenty. The next night the power went out. One Mac Pro didn't come back on, and both DNS servers lived on it, so nothing in the house could look up a website. The other host did come back, but its VMs didn't, because they tried to start before the cluster was ready.
 
