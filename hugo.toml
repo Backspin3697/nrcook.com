@@ -9,5 +9,11 @@ disableKinds = ["taxonomy", "term", "rss"]
   # Shown as a mailto: link on the home page when set.
   email = "hello@nrcook.com"
 
+# Keep HTML unminified: the minifier decodes the entity-encoded email
+# address in layouts/home.html back to plain text. Costs ~130 bytes gzipped.
+# CSS is still minified through Hugo Pipes.
+[minify]
+  disableHTML = true
+
 [markup.goldmark.renderer]
   unsafe = false
