@@ -80,4 +80,4 @@ A trip to Italy this year got me hooked on the humanities. My schooling was all 
 
 Learning, mostly. The part of my work I'd do even if nobody paid me is the learning and getting better.
 
-At work, I love connecting people with the right solution to the problem they actually have. Not a quick win, but something that scales and keeps paying off. And I love meeting people and hearing their origin stories. If you've got one, I'd like to hear it.
+At work, I love connecting people with the right solution to the problem they actually have. Not a quick win, but something that scales and keeps paying off. And I love meeting people and hearing their stories. A former manager once told me, "Everyone has a story. What's yours?" I've carried that with me ever since, and I've asked it more times than I can count. So, what's yours? I'd like to hear it.
