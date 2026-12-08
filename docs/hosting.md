@@ -7,8 +7,9 @@ flowchart LR
     subgraph publish["Publish path"]
         direction LR
         dev["Edit Markdown<br/>and templates"] -->|"PR merged<br/>to main"| gh["GitHub repo<br/>(main)"]
-        gh --> ci["GitHub Actions<br/>pinned, checksum-verified Hugo<br/>hugo --minify --gc"]
-        ci -->|"force-push public/"| pub["publish branch"]
+        gh --> ci["GitHub Actions<br/>downloads pinned Hugo,<br/>verifies checksum"]
+        ci --> hugo["Hugo<br/>hugo --minify --gc<br/>Markdown to static HTML"]
+        hugo -->|"force-push public/"| pub["publish branch"]
     end
 
     subgraph origin["Homelab VM (static files only)"]
