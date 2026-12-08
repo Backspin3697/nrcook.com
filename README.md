@@ -8,6 +8,7 @@ Source for [nrcook.com](https://nrcook.com): a static [Hugo](https://gohugo.io) 
 - `layouts/` — templates (Hugo ≥ 0.146 template layout: `baseof.html`, `home.html`, `page.html`, `404.html`)
 - `assets/css/site.css` — styles (minified and fingerprinted at build time; system font stack)
 - `hugo.toml` — site config; `params.email` turns on the contact link
+- `docs/hosting.md` — diagram of how the site is built, published and served (not published to the site)
 
 ## Editing
 
