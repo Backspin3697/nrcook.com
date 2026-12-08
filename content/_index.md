@@ -50,7 +50,7 @@ Working as a tech, and helping build a go-to-market plan from scratch, changed h
 
 One thing tech gives me that life sciences never could: I can't run a molecular biology lab at home, but I can run a homelab. It's my main hobby, and it's where I've learned the most hands-on. It's still where I try new things before I need them at work.
 
-At its center are two 2013 "trash can" Mac Pros running XCP-ng, an open-source hypervisor. Between them they host a couple dozen virtual machines and containers. Two Synology NAS units handle storage and backups, with an off-site copy in the cloud, and a small machine with a spare AMD graphics card wakes up when I want to run local AI models. Everything is named after places in Game of Thrones.
+At its center are two old computers running XCP-ng, an open-source hypervisor. Between them they host a couple dozen virtual machines and containers. Two Synology NAS units handle storage and backups, with an off-site copy in the cloud, and a small machine with a spare AMD graphics card wakes up when I want to run local AI models. Everything is named after places in Game of Thrones.
 
 It runs:
 
@@ -64,7 +64,7 @@ The network is split into zones, so anything the internet can reach is kept apar
 
 A lot of it runs on open-source software. I love Linux, especially Debian and the distros built on it, and I love open-source projects that are well designed and well maintained, the kind with good docs and maintainers who clearly care. The lab is also where I practice what I preach on privacy. I'm a big advocate for data privacy and sovereignty: you should get to decide where your data lives and who can see it, and running my own services is how I do that at home.
 
-My favorite lesson came from breaking it. I set up two DNS servers for redundancy and removed the public fallback, because two felt like plenty. The next night the power went out. One Mac Pro didn't come back on, and both DNS servers lived on it, so nothing in the house could look up a website. The other host did come back, but its VMs didn't, because they tried to start before the cluster was ready.
+My favorite lesson came from breaking it. I set up two DNS servers for redundancy and removed the public fallback, because two felt like plenty. The next night the power went out. One of the two hosts didn't come back on, and both DNS servers lived on it, so nothing in the house could look up a website. The other host did come back, but its VMs didn't, because they tried to start before the cluster was ready.
 
 The fixes were a small retry service, new CMOS batteries, and a full cord-pull test: cut power to everything at once and watch it recover on its own. The real lesson was bigger. Two copies on the same box isn't redundancy, and you don't know a system recovers until you've pulled the plug. I bring that to work every day.
 
