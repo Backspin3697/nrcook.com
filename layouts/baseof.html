@@ -23,6 +23,9 @@
   {{- with resources.Get "css/site.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{- end }}
+  {{- with resources.Get "js/theme.js" | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{- end }}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,6 +34,13 @@
     {{- if and .IsHome site.Params.email }}
     <a class="site-nav" href="#contact">Contact</a>
     {{- end }}
+    {{- /* Hidden by CSS until assets/js/theme.js runs. */}}
+    <fieldset class="theme-switch">
+      <legend class="visually-hidden">Color theme</legend>
+      {{- range slice "auto" "light" "dark" }}
+      <label><input class="visually-hidden" type="radio" name="theme" value="{{ . }}" autocomplete="off"{{ if eq . "auto" }} checked{{ end }}><span>{{ title . }}</span></label>
+      {{- end }}
+    </fieldset>
   </header>
   <main id="main">
     {{ block "main" . }}{{ end }}
