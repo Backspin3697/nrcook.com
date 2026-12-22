@@ -8,6 +8,8 @@ disableKinds = ["taxonomy", "term", "rss"]
   description = "I'm Nathan Cook, a Technical Account Manager at a managed IT provider on Colorado's Front Range. Here's my work, my homelab, and what drives me."
   # Shown as a mailto: link on the home page when set.
   email = "hello@nrcook.com"
+  # LinkedIn profile, linked under the email address when set.
+  linkedin = "https://www.linkedin.com/in/ncook"
 
 # Keep HTML unminified: the minifier decodes the entity-encoded email
 # address in layouts/home.html back to plain text. Costs ~130 bytes gzipped.

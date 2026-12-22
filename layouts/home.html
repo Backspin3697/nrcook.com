@@ -56,6 +56,9 @@
   <section class="section section--contact" id="contact" aria-labelledby="contact-heading">
     <h2 id="contact-heading">Say hello</h2>
     <p class="contact">{{ printf "<a href=\"%s\">%s</a>" $href $addr | safeHTML }}</p>
+    {{- with site.Params.linkedin }}
+    <p class="contact"><a href="{{ . }}" rel="me">{{ . | replaceRE `^https://(www\.)?` "" }}</a></p>
+    {{- end }}
   </section>
   {{- end }}
 </article>
