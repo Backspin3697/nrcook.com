@@ -263,6 +263,36 @@ p, ul, ol { margin: 0 0 1.1rem; }
 }
 .section--how-i-got-here > :last-child { border-left-color: transparent; }
 
+/* Milestone icons. Each h3 gets a class in the Markdown, like
+   "### Life science sales {.icon-flask}". ::before is a larger ring on the
+   line, ::after is the icon: a self-hosted SVG used as a mask and tinted
+   with --warm, so it follows light/dark mode. Decorative only; the heading
+   text carries the meaning. An h3 without an icon class keeps the plain dot. */
+.section--how-i-got-here > :not(h2) { padding-left: 2.1rem; }
+.section--how-i-got-here > h3[class*="icon-"]::before {
+  left: calc(-0.8rem - 1px);
+  top: 0.33rem;
+  width: 1.6rem;
+  height: 1.6rem;
+}
+.section--how-i-got-here > h3[class*="icon-"]::after {
+  content: "";
+  position: absolute;
+  left: calc(-0.525rem - 1px);
+  top: 0.605rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  background-color: var(--warm);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.icon-computer { --icon: url("/images/icons/computer.svg"); }
+.icon-fish     { --icon: url("/images/icons/fish.svg"); }
+.icon-flask    { --icon: url("/images/icons/flask.svg"); }
+.icon-wifi     { --icon: url("/images/icons/wifi.svg"); }
+.icon-school   { --icon: url("/images/icons/school.svg"); }
+.icon-loop     { --icon: url("/images/icons/loop.svg"); }
+
 /* The homelab: the service list as a spec sheet */
 .section--the-homelab ul {
   list-style: none;
